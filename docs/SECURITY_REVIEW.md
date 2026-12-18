@@ -10,8 +10,8 @@ This branch is a product-development baseline, not a production-ready multi-tena
 - Site CRUD endpoints can read, create, and delete entries in the shared `sites` KV key.
 - Site-scoped prompts, model settings, test execution, and result endpoints do not verify organization membership or resource ownership.
 - The React Router dashboard loaders read the same shared KV data without a tenant identity.
-- No verified session issuance, session validation, password reset, invitation, or role enforcement flow has been implemented.
-- The PostgreSQL migration is not yet connected to the running application.
+- PostgreSQL now contains schema primitives for sessions, email tokens and organization invitations (`0002_auth_sessions_and_invitations.sql`), but no verified session issuance, token validation/consumption, email delivery, password reset, invitation acceptance, or runtime role enforcement flow has been implemented.
+- The PostgreSQL migrations are not yet connected to the running application; the new auth tables are storage definitions only.
 
 ## Required before any customer or real-business data is added
 
