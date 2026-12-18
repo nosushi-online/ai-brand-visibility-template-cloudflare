@@ -11,7 +11,7 @@ This branch is a product-development baseline, not a production-ready multi-tena
 - Site-scoped prompts, model settings, test execution, and result endpoints do not verify organization membership or resource ownership.
 - The React Router dashboard loaders read the same shared KV data without a tenant identity.
 - PostgreSQL now contains schema primitives for sessions, email tokens and organization invitations (`0002_auth_sessions_and_invitations.sql`), but no verified session issuance, token validation/consumption, email delivery, password reset, invitation acceptance, or runtime role enforcement flow has been implemented.
-- The PostgreSQL migrations are not yet connected to the running application; the new auth tables are storage definitions only.
+- A request-scoped PostgreSQL runtime now exists in `workers/db.ts`, using Postgres.js and an optional Hyperdrive binding (or local-only `DATABASE_URL`). The real Hyperdrive resource is not provisioned or bound, and migrations have not been executed. The runtime helper is not yet used by the legacy API, dashboard loaders, or queue consumer; the auth tables remain storage definitions only.
 
 ## Required before any customer or real-business data is added
 
@@ -27,13 +27,13 @@ This branch is a product-development baseline, not a production-ready multi-tena
 
 - The setup endpoint now uses `workers/security/public-website-fetch.ts`: HTTPS-only host validation, rejection of IP literals and local-looking names, redirect revalidation (maximum three), five-second timeout and a 1 MB response cap. This reduces SSRF exposure, but Cloudflare Workers do not provide a portable DNS-resolution check here; a controlled outbound proxy with resolved-public-IP enforcement and automated adversarial tests are still required before treating SSRF protection as complete.
 - Queue jobs and citation keys currently identify work by test ID/domain without an immutable tenant ownership check.
-- The package manifest has no PostgreSQL client dependency and the Worker has no verified runtime database binding; the SQL migrations are not executable by the application yet.
+- The PostgreSQL driver dependency and Workers Node.js compatibility setting are present. A real Hyperdrive binding ID and database provisioning are still required; migrations currently need to be applied by a trusted external PostgreSQL migration client.
 
 ## Detailed implementation plan
 
 See [TENANT_ISOLATION_PLAN.md](./TENANT_ISOLATION_PLAN.md) for the route inventory, target request lifecycle, phased implementation, and acceptance tests.
 
-## Public website fetch hardening\n\n- The public setup analyzer no longer follows redirects automatically or reads an unbounded response. Every redirect is checked again, only HTTPS is allowed, and response size/time are bounded.\n- Residual risk: hostname validation alone cannot prove that DNS resolves to a public address. Use an outbound proxy or equivalent egress control that blocks private, loopback, link-local and reserved IP ranges before production.\n\n## Google sign-in and anti-bot controls
+## PostgreSQL runtime foundation\n\n- Added Postgres.js and a request-scoped helper using Cloudflare Hyperdrive in deployed Workers, with a local-only `DATABASE_URL` fallback.\n- The helper keeps prepared statements enabled, limits local client connections, and exposes a transaction-local RLS identity setter. That setter accepts only a UUID-shaped value; the caller must still source it from a validated session.\n- No database or Hyperdrive resource has been provisioned, no migrations have been applied, and no existing route has been migrated. This is runtime scaffolding, not active authentication or tenant isolation.\n- See [POSTGRESQL_RUNTIME.md](./POSTGRESQL_RUNTIME.md) for provisioning and migration steps.\n\n## Public website fetch hardening\n\n- The public setup analyzer no longer follows redirects automatically or reads an unbounded response. Every redirect is checked again, only HTTPS is allowed, and response size/time are bounded.\n- Residual risk: hostname validation alone cannot prove that DNS resolves to a public address. Use an outbound proxy or equivalent egress control that blocks private, loopback, link-local and reserved IP ranges before production.\n\n## Google sign-in and anti-bot controls
 
 - Migration `0003_google_auth_identity.sql` adds a separate Google OIDC identity mapping; it is not the Google Business Profile connection table.
 - `workers/security/turnstile.ts` contains a fail-closed Siteverify helper, but it is not yet called by any registration/login endpoint or UI form.
