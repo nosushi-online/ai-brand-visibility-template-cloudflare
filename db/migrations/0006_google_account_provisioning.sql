@@ -79,17 +79,17 @@ BEGIN
   RETURNING id INTO new_user_id;
 
   organization_name := coalesce(nullif(btrim(p_display_name), ''), 'Mon espace');
-  organization_slug := pg_catalog.trim(both '-' from pg_catalog.regexp_replace(
+  organization_slug := pg_catalog.btrim(pg_catalog.regexp_replace(
     pg_catalog.lower(organization_name),
     '[^a-z0-9]+',
     '-',
     'g'
-  ));
+  ), '-');
   IF organization_slug = '' THEN
     organization_slug := 'workspace';
   END IF;
   organization_slug := pg_catalog.left(organization_slug, 40) || '-' ||
-    pg_catalog.substring(pg_catalog.replace(pg_catalog.gen_random_uuid()::text, '-', '') from 1 for 10);
+    pg_catalog.substr(pg_catalog.replace(pg_catalog.gen_random_uuid()::text, '-', ''), 1, 10);
 
   INSERT INTO app.organizations (name, slug, created_by)
   VALUES (organization_name, organization_slug, new_user_id)
