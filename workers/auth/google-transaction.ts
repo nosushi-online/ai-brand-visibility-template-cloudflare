@@ -188,7 +188,7 @@ export async function consumeGoogleOAuthTransaction(
   state: string,
 ): Promise<ConsumedGoogleOAuthTransaction | null> {
   const binding = readCookie(request, cookieName(request));
-  if (!binding) return null;
+  if (!binding || !/^[A-Za-z0-9_-]{43}$/.test(state) || !/^[A-Za-z0-9_-]{43}$/.test(binding)) return null;
 
   const rows = await withDatabase(env, (sql) =>
     sql<{
