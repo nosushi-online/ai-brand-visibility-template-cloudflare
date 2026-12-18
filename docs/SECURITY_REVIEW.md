@@ -23,6 +23,14 @@ This branch is a product-development baseline, not a production-ready multi-tena
 6. Add automated tests proving cross-tenant reads and writes are rejected.
 7. Run dependency audit, typecheck, build, and security tests in CI before deployment.
 
+- The setup endpoint fetches a caller-supplied domain from the Worker. It needs strict URL/host validation, DNS/IP protections and redirect revalidation to prevent server-side request forgery (SSRF).
+- Queue jobs and citation keys currently identify work by test ID/domain without an immutable tenant ownership check.
+- The package manifest has no PostgreSQL client dependency and the Worker has no verified runtime database binding; the SQL migrations are not executable by the application yet.
+
+## Detailed implementation plan
+
+See [TENANT_ISOLATION_PLAN.md](./TENANT_ISOLATION_PLAN.md) for the route inventory, target request lifecycle, phased implementation, and acceptance tests.
+
 ## Google and AI integration boundaries
 
 - Google Business Profile access must use Google's OAuth consent and the official APIs/scopes approved for the application. No connection is active merely because environment variable names exist.
