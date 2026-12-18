@@ -13,6 +13,11 @@ This branch is based on the account-owned `ai-brand-visibility-template-cloudfla
 - Billing: Stripe Checkout + Billing Portal + signed webhooks.
 - Observability: structured logs, correlation IDs, audit events, error monitoring.
 
+## Database migration status
+- `db/migrations/0001_core.sql` defines the initial organization, membership, location, Google connection, reputation, AI visibility, subscription and audit tables with PostgreSQL row-level security policies.
+- `db/migrations/0002_auth_sessions_and_invitations.sql` adds hashed session-token storage, one-time email token storage and organization invitations.
+- These migrations are schema foundations only. The Worker does not yet connect to PostgreSQL, issue or validate sessions, send email, or enforce organization membership at runtime. Do not treat the presence of these tables as active authentication.
+
 ## Service boundaries
 - auth-service: identity, sessions, invitations and memberships.
 - tenant-service: organizations, clients, roles and entitlements.
