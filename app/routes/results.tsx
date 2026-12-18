@@ -273,7 +273,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 							variant="ghost"
 							onClick={deleteSite}
 							icon={<TrashIcon size={14} />}
-							className="text-neutral-400 hover:text-red-600"
+							className="text-[var(--text-secondary)] hover:text-[var(--seo-down)]"
 						>
 							Delete site
 						</Button>
@@ -284,13 +284,13 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 				{/* Setup required banner */}
 				{!canRunTest && !testing && (
 					<Card>
-						<CardBody className="flex items-center gap-3 bg-amber-50 border border-amber-200">
+						<CardBody className="flex items-center gap-3 bg-[var(--brand-accent)]/10 border border-[var(--brand-accent)]/30">
 							<InfoIcon
 								size={18}
 								weight="fill"
-								className="text-amber-600 shrink-0"
+								className="text-[var(--brand-accent)] shrink-0"
 							/>
-							<div className="flex-1 text-[13px] text-neutral-700">
+							<div className="flex-1 text-[13px] text-[var(--text-primary)]">
 								{!hasActivePrompts && !hasEnabledModels ? (
 									<>
 										<strong>Setup required:</strong> Add prompts and enable
@@ -329,9 +329,9 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 				{testing && (
 					<Card>
 						<CardBody className="flex items-center gap-3">
-							<span className="inline-block w-[18px] h-[18px] border-2 border-neutral-200 border-t-brand rounded-full animate-spin shrink-0" />
+							<span className="inline-block w-[18px] h-[18px] border-2 border-[var(--border-subtle)] border-t-brand rounded-full animate-spin shrink-0" />
 							<div className="flex-1 min-w-0">
-								<div className="text-[13px] font-medium text-neutral-900">
+								<div className="text-[13px] font-medium text-[var(--text-primary)]">
 									Querying {progress.total} model × prompt combinations...
 								</div>
 								<div className="mt-1.5 h-[3px] bg-neutral-200 rounded-full overflow-hidden">
@@ -343,7 +343,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 									/>
 								</div>
 							</div>
-							<span className="text-[13px] font-bold font-mono text-neutral-900 tabular-nums shrink-0">
+							<span className="text-[13px] font-bold font-mono text-[var(--text-primary)] tabular-nums shrink-0">
 								{progress.completed}/{progress.total}
 							</span>
 						</CardBody>
@@ -355,7 +355,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 					<>
 						{/* Filter bar */}
 						<div
-							className="sticky z-[100] flex flex-wrap items-center gap-2 px-3 py-2 text-base ring ring-neutral-950/10 bg-surface shadow-xs rounded-lg"
+							className="sticky z-[100] flex flex-wrap items-center gap-2 px-3 py-2 text-base ring ring-[var(--border-subtle)] bg-surface shadow-xs rounded-lg"
 							style={{ top: 58 }}
 						>
 							<FilterSelect
@@ -379,13 +379,13 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 										setModelFilter("all");
 										setPromptFilter("all");
 									}}
-									className="text-[13px] text-neutral-500 hover:text-neutral-900 cursor-pointer transition-colors"
+									className="text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors"
 								>
 									Clear
 								</button>
 							)}
 							<div className="ml-auto flex items-center gap-2">
-								<span className="text-[12px] text-neutral-400 tabular-nums">
+								<span className="text-[12px] text-[var(--text-secondary)] tabular-nums">
 									{filtered.length} result{filtered.length !== 1 ? "s" : ""}
 								</span>
 								<DownloadButton
@@ -410,7 +410,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 									<tbody>
 										{paginated.map((c: any, i: number) => (
 											<Tr key={i}>
-												<Td className="text-neutral-500 text-xs whitespace-nowrap">
+												<Td className="text-[var(--text-secondary)] text-xs whitespace-nowrap">
 													{testTimestamp
 														? new Date(testTimestamp).toLocaleDateString()
 														: ""}
@@ -425,7 +425,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 													{c.prompt}
 												</Td>
 												<Td
-													className="max-w-[300px] truncate text-neutral-500 text-[13px]"
+													className="max-w-[300px] truncate text-[var(--text-secondary)] text-[13px]"
 													title={c.response}
 												>
 													{cleanResponse(c.response)}
@@ -437,8 +437,8 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 
 								{/* Pagination */}
 								{totalPages > 1 && (
-									<div className="flex items-center justify-between px-4 py-3 border-t border-neutral-100 text-[13px]">
-										<span className="text-neutral-500">
+									<div className="flex items-center justify-between px-4 py-3 border-t border-[var(--border-subtle)] text-[13px]">
+										<span className="text-[var(--text-secondary)]">
 											{page * PAGE_SIZE + 1}–
 											{Math.min((page + 1) * PAGE_SIZE, filtered.length)} of{" "}
 											{filtered.length}
@@ -447,7 +447,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 											<button
 												onClick={() => setPage((p) => Math.max(0, p - 1))}
 												disabled={page === 0}
-												className="w-8 h-8 flex items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+												className="w-8 h-8 flex items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-app)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
 											>
 												<CaretLeftIcon size={14} weight="bold" />
 											</button>
@@ -455,7 +455,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 												<button
 													key={i}
 													onClick={() => setPage(i)}
-													className={`w-8 h-8 flex items-center justify-center rounded-md text-[13px] font-medium transition-colors ${i === page ? "bg-brand text-white" : "text-neutral-600 hover:bg-neutral-100"}`}
+													className={`w-8 h-8 flex items-center justify-center rounded-md text-[13px] font-medium transition-colors ${i === page ? "bg-brand text-white" : "text-[var(--text-secondary)] hover:bg-[var(--bg-app)]"}`}
 												>
 													{i + 1}
 												</button>
@@ -465,7 +465,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 													setPage((p) => Math.min(totalPages - 1, p + 1))
 												}
 												disabled={page >= totalPages - 1}
-												className="w-8 h-8 flex items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+												className="w-8 h-8 flex items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-app)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
 											>
 												<CaretRightIcon size={14} weight="bold" />
 											</button>
@@ -478,7 +478,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 				) : !testing ? (
 					<Card>
 						<CardBody>
-							<div className="py-12 text-center text-neutral-500 text-[13px]">
+							<div className="py-12 text-center text-[var(--text-secondary)] text-[13px]">
 								No results yet. Click "Run test" to analyze AI visibility for{" "}
 								{site.domain}.
 							</div>
@@ -507,7 +507,7 @@ function FilterSelect({
 			<select
 				value={value}
 				onChange={(e) => onChange(e.target.value)}
-				className={`w-full h-8 pl-3 pr-7 text-[13px] rounded-lg cursor-pointer outline-none transition-all appearance-none truncate ${isActive ? "bg-neutral-900 text-white ring-1 ring-neutral-900" : "bg-surface text-neutral-700 ring-1 ring-neutral-200 hover:ring-neutral-300"}`}
+				className={`w-full h-8 pl-3 pr-7 text-[13px] rounded-lg cursor-pointer outline-none transition-all appearance-none truncate ${isActive ? "bg-[var(--brand-primary)] text-white ring-1 ring-neutral-900" : "bg-surface text-[var(--text-primary)] ring-1 ring-[var(--border-subtle)] hover:ring-neutral-300"}`}
 			>
 				<option value="all">{placeholder}</option>
 				{options.map((o) => (
@@ -519,7 +519,7 @@ function FilterSelect({
 			<CaretDownIcon
 				size={12}
 				weight="bold"
-				className={`absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none ${isActive ? "text-white/70" : "text-neutral-400"}`}
+				className={`absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none ${isActive ? "text-white/70" : "text-[var(--text-secondary)]"}`}
 			/>
 		</div>
 	);
