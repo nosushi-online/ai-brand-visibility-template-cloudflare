@@ -1,12 +1,12 @@
 import { Link } from "react-router";
-import { ArrowRight, MapPin, Star, Sparkles, ShieldCheck, CreditCard, Building2, ChartNoAxesCombined } from "lucide-react";
+import { ArrowRight, MapPin, Star, Sparkle, ShieldCheck, CreditCard, Buildings, ChartLineUp } from "@phosphor-icons/react";
 
 const features = [
   { icon: MapPin, title: "Google Business Profile", text: "Centralisez vos établissements, informations, horaires et publications dans un espace unique." },
   { icon: Star, title: "Avis clients", text: "Suivez les nouveaux avis, préparez des réponses et gardez la validation humaine." },
-  { icon: Sparkles, title: "Présence dans les IA", text: "Structurez vos informations pour améliorer leur cohérence et leur compréhension par les assistants IA." },
-  { icon: ChartNoAxesCombined, title: "Pilotage & rapports", text: "Suivez la qualité de vos fiches, votre réputation et vos actions prioritaires." },
-  { icon: Building2, title: "Multi-établissements", text: "Gérez plusieurs lieux, marques et espaces clients avec des rôles dédiés." },
+  { icon: Sparkle, title: "Présence dans les IA", text: "Structurez vos informations pour améliorer leur cohérence et leur compréhension par les assistants IA." },
+  { icon: ChartLineUp, title: "Pilotage & rapports", text: "Suivez la qualité de vos fiches, votre réputation et vos actions prioritaires." },
+  { icon: Buildings, title: "Multi-établissements", text: "Gérez plusieurs lieux, marques et espaces clients avec des rôles dédiés." },
   { icon: CreditCard, title: "Abonnements Stripe", text: "Des offres simples, une facturation récurrente et des limites gérées côté serveur." },
 ];
 
