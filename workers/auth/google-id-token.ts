@@ -35,6 +35,17 @@ function decodeJsonPart<T>(value: string): T {
   return JSON.parse(new TextDecoder().decode(decodeBase64Url(value))) as T;
 }
 
+function safeGoogleAvatar(value: string | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || !(url.hostname === "googleusercontent.com" || url.hostname.endsWith(".googleusercontent.com"))) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 function safeEqual(left: string, right: string): boolean {
   if (left.length !== right.length) return false;
   let difference = 0;
@@ -149,6 +160,6 @@ export async function verifyGoogleIdToken(
     email: claims.email.trim().toLowerCase(),
     emailVerified: true,
     displayName: typeof claims.name === "string" ? claims.name.slice(0, 200) : null,
-    avatarUrl: typeof claims.picture === "string" ? claims.picture : null,
+    avatarUrl: safeGoogleAvatar(claims.picture),
   };
 }
