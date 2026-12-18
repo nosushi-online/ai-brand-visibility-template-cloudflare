@@ -200,12 +200,22 @@ LANGUAGE sql STABLE AS $$
 $$;
 
 CREATE OR REPLACE FUNCTION app.is_org_member(target_org uuid) RETURNS boolean
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path = app, pg_temp AS $$
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = app, pg_temp AS $
   SELECT EXISTS (
     SELECT 1 FROM app.organization_members m
     WHERE m.organization_id = target_org AND m.user_id = app.current_user_id()
   )
-$$;
+$;
+
+CREATE OR REPLACE FUNCTION app.has_org_role(target_org uuid, allowed_roles text[]) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = app, pg_temp AS $
+  SELECT EXISTS (
+    SELECT 1 FROM app.organization_members m
+    WHERE m.organization_id = target_org
+      AND m.user_id = app.current_user_id()
+      AND m.role = ANY(allowed_roles)
+  )
+$;
 
 DO $$
 DECLARE t text;
@@ -228,10 +238,10 @@ CREATE POLICY organizations_owner_update ON app.organizations
 CREATE POLICY memberships_member_read ON app.organization_members
   FOR SELECT USING (app.is_org_member(organization_id));
 CREATE POLICY memberships_admin_manage ON app.organization_members
-  FOR ALL USING (EXISTS (SELECT 1 FROM app.organization_members m WHERE m.organization_id=organization_id AND m.user_id=app.current_user_id() AND m.role IN ('owner','admin')))
-  WITH CHECK (EXISTS (SELECT 1 FROM app.organization_members m WHERE m.organization_id=organization_id AND m.user_id=app.current_user_id() AND m.role IN ('owner','admin')));
+  FOR ALL USING (app.has_org_role(organization_members.organization_id, ARRAY['owner','admin']))
+  WITH CHECK (app.has_org_role(organization_members.organization_id, ARRAY['owner','admin']));
 
-DO $$
+DO $
 DECLARE t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY[
@@ -239,8 +249,29 @@ BEGIN
     'local_posts','ai_knowledge_profiles','ai_visibility_checks','subscriptions','audit_logs'
   ] LOOP
     EXECUTE format(
-      'CREATE POLICY %I ON app.%I FOR ALL USING (app.is_org_member(organization_id)) WITH CHECK (app.is_org_member(organization_id))',
-      t || '_tenant_access', t
+      'CREATE POLICY %I ON app.%I FOR SELECT USING (app.is_org_member(organization_id))',
+      t || '_member_read', t
     );
   END LOOP;
-END $$;
+END $;
+
+DO $
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY[
+    'clients','locations','google_connections','reviews','review_reply_drafts',
+    'local_posts','ai_knowledge_profiles','ai_visibility_checks'
+  ] LOOP
+    EXECUTE format(
+      'CREATE POLICY %I ON app.%I FOR ALL USING (app.has_org_role(organization_id, ARRAY[''owner'',''admin'',''editor''])) WITH CHECK (app.has_org_role(organization_id, ARRAY[''owner'',''admin'',''editor'']))',
+      t || '_editor_write', t
+    );
+  END LOOP;
+END $;
+
+CREATE POLICY subscriptions_admin_write ON app.subscriptions
+  FOR ALL USING (app.has_org_role(organization_id, ARRAY['owner','admin']))
+  WITH CHECK (app.has_org_role(organization_id, ARRAY['owner','admin']));
+
+CREATE POLICY audit_logs_admin_insert ON app.audit_logs
+  FOR INSERT WITH CHECK (app.has_org_role(organization_id, ARRAY['owner','admin','editor']));
