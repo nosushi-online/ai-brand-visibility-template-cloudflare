@@ -65,46 +65,47 @@ async function readBoundedBody(response: Response): Promise<string> {
 }
 
 export async function fetchPublicWebsite(domain: string): Promise<{ ok: boolean; status?: number; html?: string; error?: string }> {
+  if (!domain || /[\\s\\/@?#]/.test(domain) || domain.includes("..")) return { ok: false, error: "invalid-domain" };
   const initial = safeHttpsUrl(`https://${domain}`);
-  if (!initial) return { ok: false, error: "blocked-host" };
+  if (!initial || initial.pathname !== "/" || initial.search || initial.hash) return { ok: false, error: "blocked-host" };
 
   let current = initial;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
-    let response: Response;
     try {
-      response = await fetch(current.toString(), {
+      const response = await fetch(current.toString(), {
         method: "GET",
         headers: { "User-Agent": "heyBoss-HERE-Website-Analyzer/1.0", "Accept": "text/html,application/xhtml+xml" },
         redirect: "manual",
         signal: controller.signal,
       });
-    } catch {
-      return { ok: false, error: "network-error" };
-    } finally {
-      clearTimeout(timeout);
-    }
 
-    if ([301, 302, 303, 307, 308].includes(response.status)) {
-      if (hop === MAX_REDIRECTS) return { ok: false, status: response.status, error: "too-many-redirects" };
-      const location = response.headers.get("location");
-      if (!location) return { ok: false, status: response.status, error: "invalid-redirect" };
-      const next = safeHttpsUrl(new URL(location, current).toString());
-      if (!next) return { ok: false, status: response.status, error: "blocked-redirect" };
-      current = next;
-      continue;
-    }
+      if ([301, 302, 303, 307, 308].includes(response.status)) {
+        await response.body?.cancel();
+        if (hop === MAX_REDIRECTS) return { ok: false, status: response.status, error: "too-many-redirects" };
+        const location = response.headers.get("location");
+        if (!location) return { ok: false, status: response.status, error: "invalid-redirect" };
+        const next = safeHttpsUrl(new URL(location, current).toString());
+        if (!next) return { ok: false, status: response.status, error: "blocked-redirect" };
+        current = next;
+        continue;
+      }
 
-    if (!response.ok) return { ok: false, status: response.status, error: "upstream-error" };
-    const contentType = response.headers.get("content-type") ?? "";
-    if (!/text\\/(html|plain)|application\\/(xhtml\\+xml|xml)/i.test(contentType)) {
-      return { ok: false, status: response.status, error: "unsupported-content-type" };
-    }
-    try {
+      if (!response.ok) {
+        await response.body?.cancel();
+        return { ok: false, status: response.status, error: "upstream-error" };
+      }
+      const contentType = response.headers.get("content-type") ?? "";
+      if (!/text\\/(html|plain)|application\\/(xhtml\\+xml|xml)/i.test(contentType)) {
+        await response.body?.cancel();
+        return { ok: false, status: response.status, error: "unsupported-content-type" };
+      }
       return { ok: true, status: response.status, html: await readBoundedBody(response) };
     } catch (error) {
-      return { ok: false, status: response.status, error: error instanceof Error ? error.message : "read-error" };
+      return { ok: false, error: error instanceof Error && error.name === "AbortError" ? "timeout" : error instanceof Error ? error.message : "network-error" };
+    } finally {
+      clearTimeout(timeout);
     }
   }
   return { ok: false, error: "too-many-redirects" };
