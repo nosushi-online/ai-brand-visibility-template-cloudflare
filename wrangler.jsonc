@@ -2,11 +2,14 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "ai-brand-visibility-template-cloudflare",
 	"compatibility_date": "2025-10-08",
+	"compatibility_flags": ["nodejs_compat"],
 	"main": "./workers/app.ts",
 	"upload_source_maps": true,
 	"observability": {
 		"enabled": true
 	},
+	// Configure a Hyperdrive binding after provisioning a PostgreSQL database:
+	// "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<CLOUDFLARE_HYPERDRIVE_ID>" }],
 	"ai": {
 		"binding": "AI"
 	},
