@@ -9,6 +9,7 @@ GOOGLE_REDIRECT_URI=http://localhost:5173/api/integrations/google/callback
 GOOGLE_OAUTH_CLIENT_ID= # Separate OAuth client for Google OpenID Connect sign-in
 GOOGLE_OAUTH_CLIENT_SECRET=
 GOOGLE_OAUTH_REDIRECT_URI=http://localhost:5173/api/auth/google/callback
+GOOGLE_OAUTH_TRANSACTION_ENCRYPTION_KEY= # 32-byte hex secret; encrypts short-lived PKCE verifier storage
 TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET_KEY=
 TURNSTILE_EXPECTED_HOSTNAME=localhost
