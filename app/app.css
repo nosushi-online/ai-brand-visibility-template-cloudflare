@@ -1,44 +1,78 @@
 @import "tailwindcss" source(".");
 
-@theme {
-	/* Kumo tokens from stratus */
-	--color-canvas: #fafafa;
-	--color-surface: #ffffff;
-	--color-surface-secondary: #fcfcfc;
-	--color-elevated: #fafafa;
-	--color-tint: #f5f5f5;
-	--color-brand: #046cfe;
-	--color-brand-hover: #1347e5;
-	--color-ring: rgba(10, 10, 10, 0.1);
-	--color-success: #16a34a;
-	--color-success-tint: #d1fae5;
-	--color-danger: #b91c1c;
-	--color-danger-tint: #fee2e2;
-	--color-info-tint: #dbeafe;
-	--color-warning-tint: #fefce8;
-	--color-violet-bg: #ede9fe;
-	--color-violet: #5b21b6;
+:root {
+  color-scheme: light;
+  --bg-app: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --brand-primary: #4F46E5;
+  --brand-accent: #F97316;
+  --seo-up: #10B981;
+  --seo-down: #EF4444;
+}
 
-	--font-sans:
-		ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #090D16;
+  --bg-surface: #111827;
+  --border-subtle: #1F2937;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --brand-primary: #6366F1;
+  --brand-accent: #FB923C;
+  --seo-up: #34D399;
+  --seo-down: #F87171;
+}
+
+@theme {
+  --color-canvas: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-surface-secondary: var(--bg-surface);
+  --color-elevated: var(--bg-surface);
+  --color-tint: color-mix(in srgb, var(--brand-primary) 6%, var(--bg-surface));
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: color-mix(in srgb, var(--brand-primary) 86%, #000000);
+  --color-accent: var(--brand-accent);
+  --color-ring: color-mix(in srgb, var(--text-secondary) 22%, transparent);
+  --color-success: var(--seo-up);
+  --color-success-tint: color-mix(in srgb, var(--seo-up) 12%, var(--bg-surface));
+  --color-danger: var(--seo-down);
+  --color-danger-tint: color-mix(in srgb, var(--seo-down) 12%, var(--bg-surface));
+  --color-info-tint: color-mix(in srgb, var(--brand-primary) 12%, var(--bg-surface));
+  --color-warning-tint: color-mix(in srgb, var(--brand-accent) 12%, var(--bg-surface));
+  --color-violet-bg: color-mix(in srgb, var(--brand-primary) 10%, var(--bg-surface));
+  --color-violet: var(--brand-primary);
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html,
 body {
-	@apply bg-canvas text-neutral-900 antialiased;
-	font-size: 14px;
-	line-height: 1.43;
+  @apply antialiased;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.43;
 }
 
-/* Dot grid background */
 body::before {
-	content: "";
-	position: fixed;
-	inset: 0;
-	z-index: -1;
-	background-image: radial-gradient(circle, #a3a3a3 0.6px, transparent 0.6px);
-	background-size: 24px 24px;
-	opacity: 0.4;
-	pointer-events: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--border-subtle) 0.6px, transparent 0.6px);
+  background-size: 24px 24px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
 }
