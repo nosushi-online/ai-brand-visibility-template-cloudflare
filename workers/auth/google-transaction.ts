@@ -41,7 +41,7 @@ async function sha256(value: string): Promise<string> {
 async function sha256Base64Url(value: string): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
   const binary = Array.from(digest, (byte) => String.fromCharCode(byte)).join("");
-  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+  return btoa(binary).replace(/=/g, "").replaceAll("+", "-").replaceAll("/", "_");
 }
 
 function encryptionKey(env: GoogleOAuthEnv): Uint8Array {
