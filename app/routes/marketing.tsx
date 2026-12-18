@@ -31,7 +31,7 @@ export default function MarketingPage() {
 
       <section className="mx-auto grid max-w-7xl gap-14 px-6 pb-24 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-10 lg:pt-24">
         <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/10 px-4 py-2 text-xs font-medium text-violet-200">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/10 px-4 py-2 text-xs font-medium text-[var(--brand-primary)]">
             <span className="h-2 w-2 rounded-full bg-[var(--seo-up)]" /> Gestion de présence locale & IA
           </div>
           <h1 className="max-w-3xl text-5xl font-semibold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">Votre entreprise, <span className="bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] bg-clip-text text-transparent">visible partout.</span></h1>
@@ -45,7 +45,7 @@ export default function MarketingPage() {
 
         <div className="rounded-[2rem] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xl shadow-slate-200/60">
           <div className="rounded-2xl bg-[var(--bg-app)] p-6">
-            <div className="flex items-center justify-between border-b border-white/10 pb-5">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-5">
               <div><p className="text-sm font-semibold">Vue d’ensemble</p><p className="mt-1 text-xs text-[var(--text-secondary)]">Espace de démonstration</p></div>
               <span className="rounded-full bg-[var(--seo-up)]/10 px-3 py-1 text-xs text-[var(--seo-up)]">Aperçu</span>
             </div>
@@ -54,7 +54,7 @@ export default function MarketingPage() {
             </div>
             <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
               <div className="flex items-center justify-between"><p className="text-sm font-medium">Actions recommandées</p><ShieldCheck size={18} className="text-[var(--brand-primary)]" /></div>
-              {["Compléter les horaires exceptionnels","Répondre aux 3 derniers avis","Ajouter une FAQ à votre profil IA"].map((item,i)=><div key={item} className="flex items-center gap-3 border-t border-white/10 py-3 text-xs text-[var(--text-secondary)]"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">{i+1}</span>{item}</div>)}
+              {["Compléter les horaires exceptionnels","Répondre aux 3 derniers avis","Ajouter une FAQ à votre profil IA"].map((item,i)=><div key={item} className="flex items-center gap-3 border-t border-[var(--border-subtle)] py-3 text-xs text-[var(--text-secondary)]"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">{i+1}</span>{item}</div>)}
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function MarketingPage() {
           <p className="text-sm font-semibold uppercase tracking-[.18em] text-[var(--brand-primary)]">Une plateforme unifiée</p>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight">Tout ce qu’il faut pour gérer votre présence locale.</h2>
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {features.map(({icon:Icon,title,text})=><article key={title} className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 shadow-sm"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-[var(--brand-primary)]"><Icon size={21}/></div><h3 className="mt-5 text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{text}</p></article>)}
+            {features.map(({icon:Icon,title,text})=><article key={title} className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 shadow-sm"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]"><Icon size={21}/></div><h3 className="mt-5 text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{text}</p></article>)}
           </div>
         </div>
       </section>
@@ -77,8 +77,8 @@ export default function MarketingPage() {
         </div>
       </section>
 
-      <section id="faq" className="border-t border-white/10 px-6 py-16 lg:px-10"><div className="mx-auto max-w-3xl"><h2 className="text-2xl font-semibold">Une présence IA sans promesses artificielles.</h2><p className="mt-4 leading-7 text-[var(--text-secondary)]">heyBoss.HERE aide à structurer les informations de votre entreprise et à mesurer des observations de visibilité. Il ne s’agit pas d’un accès officiel au ChatGPT Business Hub et aucun classement dans ChatGPT ou un autre assistant n’est garanti.</p></div></section>
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-xs text-[var(--text-secondary)]">© {new Date().getFullYear()} heyBoss.HERE · Gestion de présence locale et visibilité IA.</footer>
+      <section id="faq" className="border-t border-[var(--border-subtle)] px-6 py-16 lg:px-10"><div className="mx-auto max-w-3xl"><h2 className="text-2xl font-semibold">Une présence IA sans promesses artificielles.</h2><p className="mt-4 leading-7 text-[var(--text-secondary)]">heyBoss.HERE aide à structurer les informations de votre entreprise et à mesurer des observations de visibilité. Il ne s’agit pas d’un accès officiel au ChatGPT Business Hub et aucun classement dans ChatGPT ou un autre assistant n’est garanti.</p></div></section>
+      <footer className="border-t border-[var(--border-subtle)] px-6 py-8 text-center text-xs text-[var(--text-secondary)]">© {new Date().getFullYear()} heyBoss.HERE · Gestion de présence locale et visibilité IA.</footer>
     </main>
   );
 }
