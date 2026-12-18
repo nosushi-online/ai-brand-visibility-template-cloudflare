@@ -8,6 +8,8 @@ type Env = {
 	AEO_KV: KVNamespace;
 	BRAND_VISIBILITY_QUEUE: Queue;
 	TARGET_DOMAIN: string;
+	HYPERDRIVE?: { connectionString: string };
+	DATABASE_URL?: string;
 };
 
 const app = new Hono<{ Bindings: Env }>();
