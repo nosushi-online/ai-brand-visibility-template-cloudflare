@@ -189,7 +189,7 @@ export default function Setup() {
 
 	return (
 		<div className="fixed inset-0 z-50 bg-canvas flex flex-col">
-			<header className="sticky top-0 isolate flex h-[58px] shrink-0 items-center justify-between border-b border-neutral-200/60 px-4 sm:px-6 bg-surface">
+			<header className="sticky top-0 isolate flex h-[58px] shrink-0 items-center justify-between border-b border-[var(--border-subtle)]/60 px-4 sm:px-6 bg-surface">
 				<a href="/" className="flex items-center">
 					<svg
 						height="18"
@@ -209,7 +209,7 @@ export default function Setup() {
 				</a>
 				<a
 					href="/"
-					className="h-8 w-8 flex items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-100 transition-colors"
+					className="h-8 w-8 flex items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-app)] transition-colors"
 				>
 					<XIcon size={16} weight="bold" />
 				</a>
@@ -220,19 +220,19 @@ export default function Setup() {
 					{/* Gridlines */}
 					<div className="absolute inset-0 pointer-events-none" aria-hidden>
 						<div
-							className="absolute left-1/2 w-0 h-full border-l border-dashed border-neutral-300"
+							className="absolute left-1/2 w-0 h-full border-l border-dashed border-[var(--border-subtle)]"
 							style={{ marginLeft: -310 }}
 						/>
 						<div
-							className="absolute left-1/2 w-0 h-full border-l border-dashed border-neutral-300"
+							className="absolute left-1/2 w-0 h-full border-l border-dashed border-[var(--border-subtle)]"
 							style={{ marginLeft: 310 }}
 						/>
 						<div
-							className="absolute left-0 w-full border-t border-dashed border-neutral-300"
+							className="absolute left-0 w-full border-t border-dashed border-[var(--border-subtle)]"
 							style={{ top: FRAME_TOP }}
 						/>
 						<div
-							className="absolute left-0 w-full border-t border-dashed border-neutral-300 transition-[top] duration-600"
+							className="absolute left-0 w-full border-t border-dashed border-[var(--border-subtle)] transition-[top] duration-600"
 							style={{
 								top: FRAME_BOTTOM_TOP,
 								transitionTimingFunction: "cubic-bezier(0.3,1,0.35,1)",
@@ -259,7 +259,7 @@ export default function Setup() {
 						style={{ top: COL_TOP }}
 					>
 						<h1
-							className="hidden xl:block absolute text-[15px] font-medium text-neutral-900 whitespace-nowrap text-right leading-snug"
+							className="hidden xl:block absolute text-[15px] font-medium text-[var(--text-primary)] whitespace-nowrap text-right leading-snug"
 							style={{ right: "calc(100% + 4rem)", top: -8 }}
 						>
 							AI Brand Visibility
@@ -275,10 +275,10 @@ export default function Setup() {
 									key={label}
 									onClick={() => i < step && setStep(i)}
 									disabled={i >= step}
-									className={`w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-300 ${i < step ? "text-neutral-500 hover:bg-neutral-100/50 cursor-pointer" : i === step ? "text-neutral-900" : "text-neutral-400"}`}
+									className={`w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-300 ${i < step ? "text-[var(--text-secondary)] hover:bg-[var(--bg-app)]/50 cursor-pointer" : i === step ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}
 								>
 									<span
-										className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${i < step ? "bg-neutral-400 border border-neutral-500" : i === step ? "bg-neutral-900" : "border border-neutral-400"}`}
+										className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${i < step ? "bg-neutral-400 border border-neutral-500" : i === step ? "bg-[var(--brand-primary)]" : "border border-neutral-400"}`}
 									/>
 									{label}
 								</button>
@@ -332,8 +332,8 @@ export default function Setup() {
 									}
 									aria-hidden={v !== "current" && v !== "previous"}
 								>
-									<div className="rounded-xl bg-neutral-100 ring ring-neutral-950/10">
-										<div className="bg-white rounded-xl ring ring-neutral-200 p-7 flex flex-col gap-1">
+									<div className="rounded-xl bg-[var(--bg-app)] ring ring-[var(--border-subtle)]">
+										<div className="bg-[var(--bg-surface)] rounded-xl ring ring-[var(--border-subtle)] p-7 flex flex-col gap-1">
 											{i === 0 && (
 												<StepSite
 													domain={domain}
@@ -448,10 +448,10 @@ export default function Setup() {
 function StepSite({ domain, setDomain, loading, onSubmit }: any) {
 	return (
 		<>
-			<div className="text-[17px]/[1.25] font-medium text-neutral-900">
+			<div className="text-[17px]/[1.25] font-medium text-[var(--text-primary)]">
 				Enter your site
 			</div>
-			<div className="text-sm text-neutral-500 mb-3 leading-relaxed">
+			<div className="text-sm text-[var(--text-secondary)] mb-3 leading-relaxed">
 				Enter the domain you want to monitor.
 			</div>
 			<input
@@ -460,7 +460,7 @@ function StepSite({ domain, setDomain, loading, onSubmit }: any) {
 				onChange={(e: any) => setDomain(e.target.value)}
 				onKeyDown={(e: any) => e.key === "Enter" && onSubmit()}
 				placeholder="yourdomain.com"
-				className="w-full h-11 px-4 text-[15px] bg-white ring ring-neutral-950/10 rounded-[10px] shadow-xs outline-none focus:ring-neutral-400 transition-shadow"
+				className="w-full h-11 px-4 text-[15px] bg-[var(--bg-surface)] ring ring-[var(--border-subtle)] rounded-[10px] shadow-xs outline-none focus:ring-[var(--brand-primary)] transition-shadow"
 				autoFocus
 				disabled={loading}
 			/>
@@ -479,14 +479,14 @@ function StepCompetitors({
 }: any) {
 	return (
 		<>
-			<div className="text-[17px]/[1.25] font-medium text-neutral-900">
+			<div className="text-[17px]/[1.25] font-medium text-[var(--text-primary)]">
 				Brand &amp; competitors
 			</div>
-			<div className="text-sm text-neutral-500 mb-3 leading-relaxed">
+			<div className="text-sm text-[var(--text-secondary)] mb-3 leading-relaxed">
 				Confirm your brand name and optionally add competitors for comparison
 				prompts.
 			</div>
-			<label className="text-[12px] font-medium text-neutral-500 mb-1 block">
+			<label className="text-[12px] font-medium text-[var(--text-secondary)] mb-1 block">
 				Brand name
 			</label>
 			<input
@@ -494,17 +494,17 @@ function StepCompetitors({
 				value={brandName}
 				onChange={(e: any) => setBrandName(e.target.value)}
 				placeholder="Your brand name"
-				className="w-full h-9 px-3 text-sm bg-white ring ring-neutral-950/10 rounded-lg shadow-xs outline-none focus:ring-neutral-400 transition-shadow mb-4"
+				className="w-full h-9 px-3 text-sm bg-[var(--bg-surface)] ring ring-[var(--border-subtle)] rounded-lg shadow-xs outline-none focus:ring-[var(--brand-primary)] transition-shadow mb-4"
 			/>
-			<label className="text-[12px] font-medium text-neutral-500 mb-1 block">
-				Competitors <span className="text-neutral-400">(optional)</span>
+			<label className="text-[12px] font-medium text-[var(--text-secondary)] mb-1 block">
+				Competitors <span className="text-[var(--text-secondary)]">(optional)</span>
 			</label>
 			{competitors.length > 0 && (
 				<div className="flex flex-wrap gap-1.5 mb-2">
 					{competitors.map((c: string) => (
 						<span
 							key={c}
-							className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-100 text-[13px] text-neutral-700 ring-1 ring-neutral-950/5"
+							className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--bg-app)] text-[13px] text-[var(--text-primary)] ring-1 ring-[var(--border-subtle)]"
 						>
 							{c}
 							<button
@@ -513,7 +513,7 @@ function StepCompetitors({
 										prev.filter((x) => x !== c),
 									)
 								}
-								className="text-neutral-400 hover:text-neutral-700 transition-colors"
+								className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
 							>
 								<XIcon size={12} weight="bold" />
 							</button>
@@ -533,7 +533,7 @@ function StepCompetitors({
 						}
 					}}
 					placeholder="e.g. Akamai, Fastly..."
-					className="flex-1 h-9 px-3 text-sm bg-white ring ring-neutral-950/10 rounded-lg shadow-xs outline-none focus:ring-neutral-400 transition-shadow"
+					className="flex-1 h-9 px-3 text-sm bg-[var(--bg-surface)] ring ring-[var(--border-subtle)] rounded-lg shadow-xs outline-none focus:ring-[var(--brand-primary)] transition-shadow"
 				/>
 				<Button
 					variant="secondary"
@@ -561,10 +561,10 @@ function StepPrompts({
 }: any) {
 	return (
 		<>
-			<div className="text-[17px]/[1.25] font-medium text-neutral-900">
+			<div className="text-[17px]/[1.25] font-medium text-[var(--text-primary)]">
 				Select prompts to test
 			</div>
-			<div className="text-sm text-neutral-500 mb-3 leading-relaxed">
+			<div className="text-sm text-[var(--text-secondary)] mb-3 leading-relaxed">
 				Check the prompts you want to test. Generate AI suggestions or add your
 				own.
 			</div>
@@ -572,10 +572,10 @@ function StepPrompts({
 				<button
 					onClick={onGenerate}
 					disabled={generating}
-					className="w-full flex items-center justify-center gap-2 p-4 rounded-[10px] border border-dashed border-neutral-300 hover:border-neutral-400 hover:bg-neutral-50 text-sm text-neutral-600 transition-colors cursor-pointer disabled:opacity-50"
+					className="w-full flex items-center justify-center gap-2 p-4 rounded-[10px] border border-dashed border-[var(--border-subtle)] hover:border-neutral-400 hover:bg-[var(--bg-app)] text-sm text-[var(--text-secondary)] transition-colors cursor-pointer disabled:opacity-50"
 				>
 					{generating ? (
-						<span className="inline-block w-4 h-4 border-2 border-neutral-300 border-t-neutral-600 rounded-full animate-spin" />
+						<span className="inline-block w-4 h-4 border-2 border-[var(--border-subtle)] border-t-neutral-600 rounded-full animate-spin" />
 					) : (
 						<SparkleIcon size={16} />
 					)}
@@ -584,13 +584,13 @@ function StepPrompts({
 			)}
 			{suggestions.length > 0 && (
 				<div className="flex flex-col gap-1.5">
-					<div className="flex items-center gap-1.5 text-[11px] font-medium text-neutral-400 mb-0.5">
+					<div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-secondary)] mb-0.5">
 						<SparkleIcon size={12} /> {selectedPrompts.size} selected
 					</div>
 					{suggestions.map((s: any, i: number) => (
 						<label
 							key={i}
-							className="flex items-center gap-3 p-3 rounded-[10px] bg-white shadow-xs ring-1 ring-neutral-950/10 hover:bg-neutral-50 cursor-pointer transition-colors"
+							className="flex items-center gap-3 p-3 rounded-[10px] bg-[var(--bg-surface)] shadow-xs ring-1 ring-[var(--border-subtle)] hover:bg-[var(--bg-app)] cursor-pointer transition-colors"
 						>
 							<input
 								type="checkbox"
@@ -598,10 +598,10 @@ function StepPrompts({
 								onChange={() => togglePrompt(s.text)}
 								className="w-4 h-4 accent-brand rounded cursor-pointer shrink-0"
 							/>
-							<span className="flex-1 text-[13px] text-neutral-900 leading-snug">
+							<span className="flex-1 text-[13px] text-[var(--text-primary)] leading-snug">
 								{s.text}
 							</span>
-							<span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-neutral-100 text-neutral-500 ring-1 ring-neutral-950/5 shrink-0">
+							<span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-[var(--bg-app)] text-[var(--text-secondary)] ring-1 ring-[var(--border-subtle)] shrink-0">
 								{s.tag}
 							</span>
 						</label>
@@ -609,10 +609,10 @@ function StepPrompts({
 					<button
 						onClick={onGenerate}
 						disabled={generating}
-						className="flex items-center gap-1.5 text-xs text-neutral-500 hover:text-neutral-700 mt-1 cursor-pointer disabled:opacity-50"
+						className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] mt-1 cursor-pointer disabled:opacity-50"
 					>
 						{generating ? (
-							<span className="inline-block w-3 h-3 border-2 border-neutral-300 border-t-neutral-600 rounded-full animate-spin" />
+							<span className="inline-block w-3 h-3 border-2 border-[var(--border-subtle)] border-t-neutral-600 rounded-full animate-spin" />
 						) : (
 							<SparkleIcon size={12} />
 						)}
@@ -632,7 +632,7 @@ function StepPrompts({
 						}
 					}}
 					placeholder="Add a custom prompt..."
-					className="flex-1 h-9 px-3 text-sm bg-white ring ring-neutral-950/10 rounded-lg shadow-xs outline-none focus:ring-neutral-400 transition-shadow"
+					className="flex-1 h-9 px-3 text-sm bg-[var(--bg-surface)] ring ring-[var(--border-subtle)] rounded-lg shadow-xs outline-none focus:ring-[var(--brand-primary)] transition-shadow"
 				/>
 				<Button
 					variant="secondary"
@@ -650,17 +650,17 @@ function StepPrompts({
 function StepModels({ models, enabledModels, setEnabledModels }: any) {
 	return (
 		<>
-			<div className="text-[17px]/[1.25] font-medium text-neutral-900">
+			<div className="text-[17px]/[1.25] font-medium text-[var(--text-primary)]">
 				Confirm models
 			</div>
-			<div className="text-sm text-neutral-500 mb-3 leading-relaxed">
+			<div className="text-sm text-[var(--text-secondary)] mb-3 leading-relaxed">
 				Select which AI models to test. Usage charges apply.
 			</div>
 			<div className="flex flex-col gap-1.5">
 				{models.map((m: any) => (
 					<label
 						key={m.id}
-						className="flex items-center gap-3 p-3 rounded-[10px] bg-white shadow-xs ring-1 ring-neutral-950/10 hover:bg-neutral-50 cursor-pointer transition-colors"
+						className="flex items-center gap-3 p-3 rounded-[10px] bg-[var(--bg-surface)] shadow-xs ring-1 ring-[var(--border-subtle)] hover:bg-[var(--bg-app)] cursor-pointer transition-colors"
 					>
 						<input
 							type="checkbox"
@@ -674,14 +674,14 @@ function StepModels({ models, enabledModels, setEnabledModels }: any) {
 							}}
 							className="w-4 h-4 accent-brand rounded cursor-pointer shrink-0"
 						/>
-						<span className="flex-1 text-[13px] font-medium text-neutral-900">
+						<span className="flex-1 text-[13px] font-medium text-[var(--text-primary)]">
 							{m.name}
 						</span>
 						<ProviderPill provider={m.provider} />
 					</label>
 				))}
 			</div>
-			<div className="mt-4 p-3 bg-blue-50 rounded-[10px] ring-1 ring-blue-100 text-xs text-blue-800">
+			<div className="mt-4 p-3 bg-[var(--brand-primary)]/10 rounded-[10px] ring-1 ring-[var(--brand-primary)]/20 text-xs text-[var(--brand-primary)]">
 				Third-party models (OpenAI, Anthropic, Google) use{" "}
 				<strong>AI Gateway Unified Billing</strong>. Workers AI models use
 				standard pricing. No API keys needed.
@@ -694,8 +694,8 @@ function ProviderPill({ provider }: { provider: string }) {
 	const styles: Record<string, string> = {
 		openai: "bg-green-50 text-green-800 ring-green-200/50",
 		anthropic: "bg-orange-50 text-orange-800 ring-orange-200/50",
-		google: "bg-blue-50 text-blue-800 ring-blue-200/50",
-		"workers-ai": "bg-amber-50 text-amber-800 ring-amber-200/50",
+		google: "bg-[var(--brand-primary)]/10 text-[var(--brand-primary)] ring-blue-200/50",
+		"workers-ai": "bg-[var(--brand-accent)]/10 text-amber-800 ring-amber-200/50",
 	};
 	const labels: Record<string, string> = {
 		openai: "OpenAI",
@@ -705,7 +705,7 @@ function ProviderPill({ provider }: { provider: string }) {
 	};
 	return (
 		<span
-			className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md ring-1 ${styles[provider] ?? "bg-neutral-50 text-neutral-700 ring-neutral-200/50"}`}
+			className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md ring-1 ${styles[provider] ?? "bg-[var(--bg-app)] text-[var(--text-primary)] ring-[var(--border-subtle)]/50"}`}
 		>
 			{labels[provider] ?? provider}
 		</span>
