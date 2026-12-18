@@ -26,7 +26,7 @@ export function Th({
 }: ThHTMLAttributes<HTMLTableCellElement> & { children?: ReactNode }) {
 	return (
 		<th
-			className={`text-left px-4 py-2 font-medium text-[11px] uppercase tracking-[0.03em] text-neutral-500 border-b border-neutral-200 ${className}`}
+			className={`text-left px-4 py-2 font-medium text-[11px] uppercase tracking-[0.03em] text-[var(--text-secondary)] border-b border-[var(--border-subtle)] ${className}`}
 			{...props}
 		>
 			{children}
@@ -41,7 +41,7 @@ export function Td({
 }: TdHTMLAttributes<HTMLTableCellElement> & { children?: ReactNode }) {
 	return (
 		<td
-			className={`px-4 h-[46px] align-middle border-b border-neutral-100 ${className}`}
+			className={`px-4 h-[46px] align-middle border-b border-[var(--border-subtle)] ${className}`}
 			{...props}
 		>
 			{children}
