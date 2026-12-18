@@ -31,7 +31,7 @@ export default function MarketingPage() {
 
       <section className="mx-auto grid max-w-7xl gap-14 px-6 pb-24 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-10 lg:pt-24">
         <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/10 px-4 py-2 text-xs font-medium text-[var(--brand-primary)]">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/20 bg-[var(--brand-primary)]/10 px-4 py-2 text-xs font-medium text-[var(--brand-primary)]">
             <span className="h-2 w-2 rounded-full bg-[var(--seo-up)]" /> Gestion de présence locale & IA
           </div>
           <h1 className="max-w-3xl text-5xl font-semibold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">Votre entreprise, <span className="bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] bg-clip-text text-transparent">visible partout.</span></h1>
