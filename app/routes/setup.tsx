@@ -17,7 +17,7 @@ type TestStart = {
 };
 
 export function meta() {
-	return [{ title: "Add Site | AI Brand Visibility Template" }];
+	return [{ title: "Ajouter un site | heyBoss.HERE" }];
 }
 
 export default function Setup() {
@@ -169,7 +169,7 @@ export default function Setup() {
 		const run = (await fetch(`/api/sites/${encodeURIComponent(d)}/test`, {
 			method: "POST",
 		}).then((r) => r.json())) as TestStart;
-		navigate(`/?site=${encodeURIComponent(d)}&testId=${run.id}`);
+		navigate(`/app/results?site=${encodeURIComponent(d)}&testId=${run.id}`);
 	};
 
 	// 4 steps: Site, Competitors, Prompts, Models
