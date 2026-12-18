@@ -33,7 +33,7 @@ type ApiError = {
 };
 
 export function meta() {
-	return [{ title: "Results | AI Brand Visibility Template" }];
+	return [{ title: "Résultats | heyBoss.HERE" }];
 }
 
 export async function loader({ context, request }: Route.LoaderArgs) {
@@ -215,7 +215,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({ domain: site.domain }),
 		});
-		window.location.href = "/";
+		window.location.href = "/app";
 	}, [site]);
 
 	if (!site) return <NoSiteSelected />;
@@ -250,7 +250,7 @@ export default function Results({ loaderData }: Route.ComponentProps) {
 	return (
 		<>
 			<PageHeader
-				title="Results"
+				title="Résultats"
 				subtitle={`${site.domain}${testTimestamp ? ` · ${new Date(testTimestamp).toLocaleString()}` : ""}`}
 				actions={
 					<>
