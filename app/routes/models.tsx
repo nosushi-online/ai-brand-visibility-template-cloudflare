@@ -68,7 +68,7 @@ export default function Models({ loaderData }: Route.ComponentProps) {
 			/>
 			<PageBody>
 				{/* Billing note */}
-				<div className="flex items-start gap-3 p-4 rounded-lg bg-blue-50 ring-1 ring-blue-100 text-[13px] text-blue-800">
+				<div className="flex items-start gap-3 p-4 rounded-lg bg-[var(--brand-primary)]/10 ring-1 ring-[var(--brand-primary)]/20 text-[13px] text-[var(--brand-primary)]">
 					<InfoIcon size={16} weight="fill" className="shrink-0 mt-0.5" />
 					<div>
 						<strong>Unified Billing.</strong> Third-party models (OpenAI,
@@ -90,7 +90,7 @@ export default function Models({ loaderData }: Route.ComponentProps) {
 				<Card>
 					<CardHeader>
 						<span>Model inventory</span>
-						<span className="text-xs text-neutral-400">
+						<span className="text-xs text-[var(--text-secondary)]">
 							{enabled.length} of {models.length} enabled
 						</span>
 					</CardHeader>
@@ -121,7 +121,7 @@ export default function Models({ loaderData }: Route.ComponentProps) {
 												{providerLabel(m.provider)}
 											</Badge>
 										</Td>
-										<Td className="font-mono text-[11px] text-neutral-500">
+										<Td className="font-mono text-[11px] text-[var(--text-secondary)]">
 											{m.id}
 										</Td>
 									</Tr>
