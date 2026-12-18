@@ -42,7 +42,7 @@ export async function exchangeGoogleAuthorizationCode(
   code: string,
   codeVerifier: string,
 ): Promise<{ idToken: string }> {
-  if (!code || code.length > 4096 || /[\\u0000-\\u001f\\u007f]/.test(code)) {
+  if (!code || code.length > 4096 || Array.from(code).some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)) {
     throw new Error("Google authorization code is missing or malformed.");
   }
   if (!/^[A-Za-z0-9_-]{43,128}$/.test(codeVerifier)) {
