@@ -144,9 +144,9 @@ export default function Prompts({ loaderData }: Route.ComponentProps) {
 									key={i}
 									className="flex items-center gap-2 px-3.5 py-2.5 bg-tint rounded-lg text-[13px]"
 								>
-									<span className="flex-1 text-neutral-900">{s.text}</span>
+									<span className="flex-1 text-[var(--text-primary)]">{s.text}</span>
 									{s.tag && (
-										<span className="text-[11px] px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-500">
+										<span className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--bg-app)] text-[var(--text-secondary)]">
 											{s.tag}
 										</span>
 									)}
@@ -175,7 +175,7 @@ export default function Prompts({ loaderData }: Route.ComponentProps) {
 							prompts.map((p, i) => (
 								<div
 									key={i}
-									className="flex items-center gap-3 px-4 py-3 border-b border-neutral-100 last:border-b-0 text-[13px] group"
+									className="flex items-center gap-3 px-4 py-3 border-b border-[var(--border-subtle)] last:border-b-0 text-[13px] group"
 								>
 									<input
 										type="checkbox"
@@ -185,14 +185,14 @@ export default function Prompts({ loaderData }: Route.ComponentProps) {
 									/>
 									<span
 										className={`flex-1 ${
-											p.active ? "text-neutral-900" : "text-neutral-400"
+											p.active ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)]"
 										}`}
 									>
 										{p.text}
 									</span>
 									<button
 										onClick={() => deletePrompt(p.text)}
-										className="w-7 h-7 flex items-center justify-center rounded-md text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 transition-colors opacity-0 group-hover:opacity-100"
+										className="w-7 h-7 flex items-center justify-center rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-app)] transition-colors opacity-0 group-hover:opacity-100"
 										title="Remove"
 									>
 										<XIcon size={14} weight="bold" />
@@ -200,21 +200,21 @@ export default function Prompts({ loaderData }: Route.ComponentProps) {
 								</div>
 							))
 						) : (
-							<div className="py-12 text-center text-neutral-500 text-[13px]">
+							<div className="py-12 text-center text-[var(--text-secondary)] text-[13px]">
 								No prompts yet. Use the Generate suggestions button above, or
 								type one below.
 							</div>
 						)}
 						<form
 							onSubmit={handleSubmit}
-							className="flex items-center gap-0 border-t border-neutral-100"
+							className="flex items-center gap-0 border-t border-[var(--border-subtle)]"
 						>
 							<input
 								type="text"
 								value={input}
 								onChange={(e) => setInput(e.target.value)}
 								placeholder="Add a prompt..."
-								className="flex-1 h-12 px-4 text-sm bg-transparent outline-none placeholder:text-neutral-400"
+								className="flex-1 h-12 px-4 text-sm bg-transparent outline-none placeholder:text-[var(--text-secondary)]"
 							/>
 							<div className="pr-3">
 								<Button type="submit" size="md">
