@@ -10,7 +10,7 @@ This branch is a product-development baseline, not a production-ready multi-tena
 - Site CRUD endpoints can read, create, and delete entries in the shared `sites` KV key.
 - Site-scoped prompts, model settings, test execution, and result endpoints do not verify organization membership or resource ownership.
 - The React Router dashboard loaders read the same shared KV data without a tenant identity.
-- PostgreSQL contains session, email-token and invitation tables (`0002_auth_sessions_and_invitations.sql`), plus restricted session issue/resolve/revoke functions (`0004_secure_auth_session_functions.sql`). The Worker helper at `workers/auth/session.ts` creates opaque tokens, stores only token digests and resolves/revokes sessions. These primitives are not yet wired to authentication endpoints or route middleware; they require the migration to be applied and EXECUTE grants to a dedicated least-privilege DB role.
+- PostgreSQL contains session, email-token and invitation tables (`0002_auth_sessions_and_invitations.sql`), plus restricted session issue/resolve/revoke functions (`0004_secure_auth_session_functions.sql`). The Worker helper at `workers/auth/session.ts` creates opaque tokens, stores only token digests and resolves/revokes sessions. Migration `0005_google_oauth_transactions.sql` and `workers/auth/google-transaction.ts` add short-lived browser-bound OIDC transactions, one-time consumption, SHA-256 state/nonce/binding digests and AES-GCM encryption of the PKCE verifier. These primitives are not yet wired to authentication endpoints or route middleware; migrations must be applied and EXECUTE grants given to a dedicated least-privilege DB role.
 - A request-scoped PostgreSQL runtime now exists in `workers/db.ts`, using Postgres.js and an optional Hyperdrive binding (or local-only `DATABASE_URL`). The real Hyperdrive resource is not provisioned or bound, and migrations have not been executed. The runtime helper is not yet used by the legacy API, dashboard loaders, or queue consumer; the auth tables remain storage definitions only.
 
 ## Required before any customer or real-business data is added
@@ -37,7 +37,7 @@ See [TENANT_ISOLATION_PLAN.md](./TENANT_ISOLATION_PLAN.md) for the route invento
 
 - Migration `0003_google_auth_identity.sql` adds a separate Google OIDC identity mapping; it is not the Google Business Profile connection table.
 - `workers/security/turnstile.ts` contains a fail-closed Siteverify helper, but it is not yet called by any registration/login endpoint or UI form.
-- Google OIDC credentials and Turnstile keys are represented in `.dev.vars.example`; no real secrets are committed.
+- Google OIDC credentials and Turnstile keys are represented in `.dev.vars.example`; the dedicated `GOOGLE_OAUTH_TRANSACTION_ENCRYPTION_KEY` placeholder was added for AES-GCM PKCE verifier protection. No real secrets are committed.
 - Google sign-in and Turnstile are not active until OAuth state/nonce/PKCE storage, ID-token verification, session helper wiring, forms, Siteverify calls, route protection and security tests are implemented.
 - See `docs/GOOGLE_AUTH_AND_TURNSTILE.md` for the flow and acceptance tests.
 
