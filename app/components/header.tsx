@@ -1,6 +1,6 @@
 export function Header({ domain }: { domain?: string }) {
 	return (
-		<header className="sticky top-0 z-50 h-[58px] bg-surface border-b border-neutral-200 flex items-center px-4 sm:px-6">
+		<header className="sticky top-0 z-50 h-[58px] bg-surface border-b border-[var(--border-subtle)] flex items-center px-4 sm:px-6">
 			<div className="flex items-center gap-3 flex-1 min-w-0">
 				{/* Cloudflare wordmark */}
 				<svg
@@ -18,11 +18,11 @@ export function Header({ domain }: { domain?: string }) {
 						fill="#FBAD41"
 					/>
 				</svg>
-				<div className="w-px h-6 bg-neutral-200 shrink-0" />
-				<span className="text-sm font-medium text-neutral-900">
-					AI Brand Visibility Template
+				<div className="w-px h-6 bg-[var(--border-subtle)] shrink-0" />
+				<span className="text-sm font-medium text-[var(--text-primary)]">
+					heyBoss.HERE
 					{domain && (
-						<span className="text-neutral-500 font-normal ml-1">
+						<span className="text-[var(--text-secondary)] font-normal ml-1">
 							· {domain}
 						</span>
 					)}
