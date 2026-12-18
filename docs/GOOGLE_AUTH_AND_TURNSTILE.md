@@ -50,8 +50,10 @@ See `.dev.vars.example`. Configure production secrets through Cloudflare secret 
 - Added a PostgreSQL session function migration (`0004_secure_auth_session_functions.sql`) and server-side opaque-session helpers (`workers/auth/session.ts`). These helpers store only SHA-256 token digests and use HttpOnly/SameSite cookies; production uses a `__Host-` Secure cookie.
 - Session functions are not usable until migration `0004` is applied and EXECUTE is granted to a dedicated least-privilege application DB role.
 - Added migration `0005_google_oauth_transactions.sql` and `workers/auth/google-transaction.ts`: state, nonce and browser binding are stored as SHA-256 digests; the PKCE verifier is encrypted with AES-256-GCM and the transaction is browser-bound, expires after ten minutes, and can be consumed only once.
+- Added `workers/auth/google-provider.ts` to build the Google authorization URL and exchange authorization codes server-to-server with the PKCE verifier.
+- Added `workers/auth/google-id-token.ts` to verify Google RS256 signatures against the published JWKS and validate issuer, audience, authorized party, timestamps, nonce and verified email.
 - Configure `GOOGLE_OAUTH_TRANSACTION_ENCRYPTION_KEY` as a dedicated 32-byte hexadecimal secret (64 hex characters); do not reuse the GBP token encryption key.
-- This is still not an active login flow: Google start/callback endpoints, ID-token signature verification, account provisioning/linking, login UI, Turnstile widget wiring, route protection and CSRF/rate-limit controls remain unimplemented. Do not advertise Google sign-in or bot protection as active.
+- This is still not an active login flow: Google start/callback endpoints, account provisioning/linking, login UI, Turnstile widget wiring, route protection and CSRF/rate-limit controls remain unimplemented. No automated auth tests or build/typecheck have been run. Do not advertise Google sign-in or bot protection as active.
 
 ## Required tests before activation
 
