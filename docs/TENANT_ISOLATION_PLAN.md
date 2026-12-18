@@ -39,6 +39,8 @@ The PostgreSQL schema in `db/migrations/0001_core.sql` and `0002_auth_sessions_a
 
 ### Phase 2 — identity and sessions
 - Implement signup/sign-in, password hashing with a maintained password-hashing library, email verification, password reset and sign-out.
+- Implement Google OpenID Connect sign-in with dedicated OAuth credentials, state, nonce, PKCE, verified ID-token signature/claims and explicit account linking. Keep it separate from Google Business Profile OAuth.
+- Integrate Cloudflare Turnstile into abuse-sensitive forms and verify every token server-side with Siteverify; validate hostname/action and fail closed.
 - Generate high-entropy opaque session tokens; store hashes only.
 - Set cookies with `Secure`, `HttpOnly`, `SameSite=Lax`, a narrow path and an appropriate expiry.
 - Add CSRF protection to cookie-authenticated mutations and rate limits to authentication endpoints.
@@ -76,6 +78,7 @@ The PostgreSQL schema in `db/migrations/0001_core.sql` and `0002_auth_sessions_a
 ## Explicit non-goals for this phase
 
 - No production Google Business Profile OAuth or synchronization.
+- Google OIDC and Turnstile are not active until their runtime endpoints, forms, secrets and tests are wired.
 - No Stripe checkout or subscription enforcement.
 - No promise of visibility/ranking in AI assistants.
 - No production deployment or real customer data until the acceptance criteria pass.
