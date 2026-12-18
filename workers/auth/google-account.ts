@@ -15,13 +15,13 @@ export async function provisionGoogleUser(
   }
 
   const rows = await withDatabase(env, (sql) =>
-    sql<{ user_id: string }[]>\`select app.provision_google_user(
-      \${identity.subject},
-      \${identity.email},
-      \${identity.emailVerified},
-      \${identity.displayName},
-      \${identity.avatarUrl}
-    ) as user_id\`,
+    sql<{ user_id: string }[]>`select app.provision_google_user(
+      ${identity.subject},
+      ${identity.email},
+      ${identity.emailVerified},
+      ${identity.displayName},
+      ${identity.avatarUrl}
+    ) as user_id`,
   );
 
   const userId = rows[0]?.user_id;
