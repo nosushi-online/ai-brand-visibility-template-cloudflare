@@ -10,6 +10,7 @@ import {
 	SETUP_MODEL,
 } from "../src/config";
 import type { ModelConfig } from "../src/config";
+import { fetchPublicWebsite } from "./security/public-website-fetch";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -443,13 +444,9 @@ async function handleSetup(
 	let detectedBrand = "";
 
 	try {
-		const res = await fetch(`https://${domain}`, {
-			headers: { "User-Agent": "Brand-Visibility-Tester/1.0" },
-			redirect: "follow",
-		});
-
-		if (res.ok) {
-			const html = await res.text();
+		const website = await fetchPublicWebsite(domain);
+		if (website.ok && website.html !== undefined) {
+			const html = website.html;
 			const t = html.match(/<title[^>]*>([^<]+)<\/title>/i);
 			const d = html.match(
 				/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i,
@@ -505,7 +502,7 @@ async function handleSetup(
 				.filter(Boolean)
 				.join("\n");
 		} else {
-			fetchError = `${res.status}`;
+			fetchError = website.error ?? String(website.status ?? "fetch-failed");
 		}
 	} catch (err) {
 		fetchError = err instanceof Error ? err.message : String(err);
