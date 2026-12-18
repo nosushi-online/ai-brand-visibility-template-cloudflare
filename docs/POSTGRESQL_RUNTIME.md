@@ -41,6 +41,20 @@ Cloudflare requires Node.js compatibility for PostgreSQL drivers. This project o
 
 The `userId` parameter must only come from a validated server-side session. Never pass a browser-supplied user ID. The transaction helper does not itself authenticate a user or authorize organization membership; RLS policies and explicit application-level role checks remain required.
 
-## Secure session primitives\n\nMigration `0004_secure_auth_session_functions.sql` adds three narrowly scoped `SECURITY DEFINER` functions for session issue, resolve and revoke. Their execution is revoked from `PUBLIC`; they must be granted only to the dedicated application database role after it is created. For example, as the database administrator (replace the role name with the actual least-privilege runtime role):\n\n```sql\nGRANT EXECUTE ON FUNCTION app.issue_auth_session(uuid, text, timestamptz, text) TO heyboss_app;\nGRANT EXECUTE ON FUNCTION app.resolve_auth_session(text) TO heyboss_app;\nGRANT EXECUTE ON FUNCTION app.revoke_auth_session(text) TO heyboss_app;\n```\n\nThe functions must remain owned by a trusted migration/database owner with access to `app.auth_sessions`. Do not grant the runtime role direct table access to `app.auth_sessions` or use a general `BYPASSRLS` role for ordinary tenant queries. The application helper in `workers/auth/session.ts` creates a 256-bit opaque token, stores only its SHA-256 digest, resolves it through the restricted function, and revokes it on logout. Production cookies use the `__Host-` prefix with `Secure`, `HttpOnly`, `Path=/` and `SameSite=Lax`; local HTTP development uses a separate non-prefixed cookie.\n\nThese are session storage primitives only. They do not authenticate a user, validate a Google ID token, protect API routes, implement CSRF defenses, or establish organization authorization. Do not expose a login flow until those layers are complete.\n\n## Current implementation boundary
+## Secure session primitives
+
+Migration `0004_secure_auth_session_functions.sql` adds three narrowly scoped `SECURITY DEFINER` functions for session issue, resolve and revoke. Their execution is revoked from `PUBLIC`; they must be granted only to the dedicated application database role after it is created. For example, as the database administrator (replace the role name with the actual least-privilege runtime role):
+
+```sql
+GRANT EXECUTE ON FUNCTION app.issue_auth_session(uuid, text, timestamptz, text) TO heyboss_app;
+GRANT EXECUTE ON FUNCTION app.resolve_auth_session(text) TO heyboss_app;
+GRANT EXECUTE ON FUNCTION app.revoke_auth_session(text) TO heyboss_app;
+```
+
+The functions must remain owned by a trusted migration/database owner with access to `app.auth_sessions`. Do not grant the runtime role direct table access to `app.auth_sessions` or use a general `BYPASSRLS` role for ordinary tenant queries. The application helper in `workers/auth/session.ts` creates a 256-bit opaque token, stores only its SHA-256 digest, resolves it through the restricted function, and revokes it on logout. Production cookies use the `__Host-` prefix with `Secure`, `HttpOnly`, `Path=/` and `SameSite=Lax`; local HTTP development uses a separate non-prefixed cookie.
+
+These are session storage primitives only. They do not authenticate a user, validate a Google ID token, protect API routes, implement CSRF defenses, or establish organization authorization. Do not expose a login flow until those layers are complete.
+
+## Current implementation boundary
 
 The branch includes the driver, Worker compatibility setting, database runtime, session SQL functions and server-side session helpers. It does **not** provision a database or Hyperdrive resource, run migrations, migrate legacy KV records, add login/session routes, or make the dashboard multi-tenant. The legacy shared KV API is still a production blocker. Do not deploy for customer data until all routes, queue consumers, loaders, and actions enforce a validated session and tenant boundary.
