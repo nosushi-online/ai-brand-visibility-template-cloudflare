@@ -54,7 +54,7 @@ See `.dev.vars.example`. Configure production secrets through Cloudflare secret 
 - Added `workers/auth/google-id-token.ts` to verify Google RS256 signatures against the published JWKS and validate issuer, audience, authorized party, timestamps, nonce and verified email.
 - Added migration `0006_google_account_provisioning.sql` and `workers/auth/google-account.ts` to bootstrap a user, owner organization and incomplete Starter subscription only after successful token verification. An existing account with the same email is never silently linked; the function requires a separate account-linking flow.
 - Configure `GOOGLE_OAUTH_TRANSACTION_ENCRYPTION_KEY` as a dedicated 32-byte hexadecimal secret (64 hex characters); do not reuse the GBP token encryption key.
-- This is still not an active login flow: Google start/callback endpoints, explicit account linking, login UI, Turnstile widget wiring, route protection and CSRF/rate-limit controls remain unimplemented. No automated auth tests or build/typecheck have been run. No automated auth tests or build/typecheck have been run. Do not advertise Google sign-in or bot protection as active.
+- This is still not an active login flow: Google start/callback endpoints, explicit account linking, login UI, Turnstile widget wiring, route protection and CSRF/rate-limit controls remain unimplemented. No automated auth tests or build/typecheck have been run. Do not advertise Google sign-in or bot protection as active.
 
 ## Required tests before activation
 
