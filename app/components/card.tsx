@@ -10,14 +10,14 @@ export function Card({
 }) {
 	return (
 		<div
-			className={`w-full text-base ring ring-neutral-950/10 rounded-lg shadow-xs bg-surface overflow-hidden ${className}`}
+			className={`w-full text-base ring ring-[var(--border-subtle)] rounded-lg shadow-xs bg-surface overflow-hidden ${className}`}
 		>
 			{children}
 		</div>
 	);
 }
 
-/** LayerCard.Header — px-4 py-2.5 font-medium text-neutral-500 */
+/** LayerCard.Header — px-4 py-2.5 font-medium text-[var(--text-secondary)] */
 export function CardHeader({
 	children,
 	className = "",
@@ -27,7 +27,7 @@ export function CardHeader({
 }) {
 	return (
 		<div
-			className={`px-4 py-2.5 font-medium text-neutral-500 flex items-center text-base ${className}`}
+			className={`px-4 py-2.5 font-medium text-[var(--text-secondary)] flex items-center text-base ${className}`}
 		>
 			{children}
 		</div>
@@ -54,12 +54,12 @@ export function CardTitle({
 				<div
 					role="heading"
 					aria-level={2}
-					className="text-[17px]/[1.25] font-medium text-neutral-900 flex items-center gap-1"
+					className="text-[17px]/[1.25] font-medium text-[var(--text-primary)] flex items-center gap-1"
 				>
 					{title}
 				</div>
 				{description && (
-					<div className="text-sm text-neutral-500">{description}</div>
+					<div className="text-sm text-[var(--text-secondary)]">{description}</div>
 				)}
 			</div>
 			{actions && (
