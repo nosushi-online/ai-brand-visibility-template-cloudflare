@@ -12,9 +12,9 @@ const BLOCKED_SUFFIXES = [".localhost", ".local", ".internal", ".test", ".invali
 const BLOCKED_HOSTS = new Set(["localhost", "metadata.google.internal", "metadata"]);
 
 function isAllowedPublicHostname(hostname: string): boolean {
-  const host = hostname.toLowerCase().replace(/\\.$/, "");
+  const host = hostname.toLowerCase().replace(/\.$/, "");
   if (!host || host.length > 253 || BLOCKED_HOSTS.has(host)) return false;
-  if (host.includes(":") || /^\\d{1,3}(\\.\\d{1,3}){3}$/.test(host)) return false;
+  if (host.includes(":") || /^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return false;
   if (BLOCKED_SUFFIXES.some((suffix) => host.endsWith(suffix))) return false;
   if (!host.includes(".")) return false;
   if (!/^[a-z0-9.-]+$/.test(host)) return false;
@@ -65,7 +65,7 @@ async function readBoundedBody(response: Response): Promise<string> {
 }
 
 export async function fetchPublicWebsite(domain: string): Promise<{ ok: boolean; status?: number; html?: string; error?: string }> {
-  if (!domain || /[\\s\\/@?#]/.test(domain) || domain.includes("..")) return { ok: false, error: "invalid-domain" };
+  if (!domain || /[\s\/@?#]/.test(domain) || domain.includes("..")) return { ok: false, error: "invalid-domain" };
   const initial = safeHttpsUrl(`https://${domain}`);
   if (!initial || initial.pathname !== "/" || initial.search || initial.hash) return { ok: false, error: "blocked-host" };
 
@@ -97,7 +97,7 @@ export async function fetchPublicWebsite(domain: string): Promise<{ ok: boolean;
         return { ok: false, status: response.status, error: "upstream-error" };
       }
       const contentType = response.headers.get("content-type") ?? "";
-      if (!/text\\/(html|plain)|application\\/(xhtml\\+xml|xml)/i.test(contentType)) {
+      if (!/text\/(html|plain)|application\/(xhtml\+xml|xml)/i.test(contentType)) {
         await response.body?.cancel();
         return { ok: false, status: response.status, error: "unsupported-content-type" };
       }
