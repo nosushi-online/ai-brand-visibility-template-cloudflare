@@ -33,12 +33,25 @@ This branch is a product-development baseline, not a production-ready multi-tena
 
 See [TENANT_ISOLATION_PLAN.md](./TENANT_ISOLATION_PLAN.md) for the route inventory, target request lifecycle, phased implementation, and acceptance tests.
 
-## PostgreSQL runtime foundation\n\n- Added Postgres.js and a request-scoped helper using Cloudflare Hyperdrive in deployed Workers, with a local-only `DATABASE_URL` fallback.\n- The helper keeps prepared statements enabled, limits local client connections, and exposes a transaction-local RLS identity setter. That setter accepts only a UUID-shaped value; the caller must still source it from a validated session.\n- No database or Hyperdrive resource has been provisioned, no migrations have been applied, and no existing route has been migrated. This is runtime scaffolding, not active authentication or tenant isolation.\n- See [POSTGRESQL_RUNTIME.md](./POSTGRESQL_RUNTIME.md) for provisioning and migration steps.\n\n## Public website fetch hardening\n\n- The public setup analyzer no longer follows redirects automatically or reads an unbounded response. Every redirect is checked again, only HTTPS is allowed, and response size/time are bounded.\n- Residual risk: hostname validation alone cannot prove that DNS resolves to a public address. Use an outbound proxy or equivalent egress control that blocks private, loopback, link-local and reserved IP ranges before production.\n\n## Google sign-in and anti-bot controls
+## PostgreSQL runtime foundation
+
+- Added Postgres.js and a request-scoped helper using Cloudflare Hyperdrive in deployed Workers, with a local-only `DATABASE_URL` fallback.
+- The helper keeps prepared statements enabled, limits local client connections, and exposes a transaction-local RLS identity setter. That setter accepts only a UUID-shaped value; the caller must still source it from a validated session.
+- No database or Hyperdrive resource has been provisioned, no migrations have been applied, and no existing route has been migrated. This is runtime scaffolding, not active authentication or tenant isolation.
+- See [POSTGRESQL_RUNTIME.md](./POSTGRESQL_RUNTIME.md) for provisioning and migration steps.
+
+## Public website fetch hardening
+
+- The public setup analyzer no longer follows redirects automatically or reads an unbounded response. Every redirect is checked again, only HTTPS is allowed, and response size/time are bounded.
+- Residual risk: hostname validation alone cannot prove that DNS resolves to a public address. Use an outbound proxy or equivalent egress control that blocks private, loopback, link-local and reserved IP ranges before production.
+
+## Google sign-in and anti-bot controls
 
 - Migration `0003_google_auth_identity.sql` adds a separate Google OIDC identity mapping; it is not the Google Business Profile connection table.
 - `workers/security/turnstile.ts` contains a fail-closed Siteverify helper, but it is not yet called by any registration/login endpoint or UI form.
 - Google OIDC credentials and Turnstile keys are represented in `.dev.vars.example`; the dedicated `GOOGLE_OAUTH_TRANSACTION_ENCRYPTION_KEY` placeholder was added for AES-GCM PKCE verifier protection. No real secrets are committed.
-- Google sign-in and Turnstile are not active until OAuth state/nonce/PKCE storage, ID-token verification, session helper wiring, forms, Siteverify calls, route protection and security tests are implemented.
+- `workers/auth/google-provider.ts` builds the Google authorization URL and exchanges codes with PKCE; `workers/auth/google-id-token.ts` verifies RS256 signatures and required OIDC claims. These helpers are not wired to start/callback routes, account provisioning/linking or session issuance.
+- Google sign-in and Turnstile are not active until endpoints, forms, Siteverify calls, route protection, CSRF/rate limits and automated security tests are implemented.
 - See `docs/GOOGLE_AUTH_AND_TURNSTILE.md` for the flow and acceptance tests.
 
 ## Google and AI integration boundaries
