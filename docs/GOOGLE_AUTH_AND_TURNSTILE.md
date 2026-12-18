@@ -47,7 +47,7 @@ See `.dev.vars.example`. Configure production secrets through Cloudflare secret 
 - Added `app.google_auth_identities` schema in migration `0003_google_auth_identity.sql`.
 - Added a reusable server-side Siteverify helper in `workers/security/turnstile.ts`.
 - Added separate Google sign-in and Turnstile environment variable placeholders.
-- This is integration groundwork, not an active login flow. There is still no database runtime, OAuth transaction store, ID-token verifier, auth/session endpoint, login UI, or Turnstile widget wired into a form. Do not advertise Google sign-in or bot protection as active until those pieces and tests are complete.
+- Added a PostgreSQL session function migration (`0004_secure_auth_session_functions.sql`) and server-side opaque-session helpers (`workers/auth/session.ts`). These helpers store only SHA-256 token digests and use HttpOnly/SameSite cookies; production uses a `__Host-` Secure cookie.\n- Session functions are not usable until migration `0004` is applied and EXECUTE is granted to a dedicated least-privilege application DB role.\n- This is still not an active login flow: OAuth transaction storage, ID-token signature verification, Google start/callback endpoints, account provisioning/linking, login UI, Turnstile widget wiring, route protection and CSRF/rate-limit controls remain unimplemented. Do not advertise Google sign-in or bot protection as active.
 
 ## Required tests before activation
 
